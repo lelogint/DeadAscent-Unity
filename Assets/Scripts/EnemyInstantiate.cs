@@ -30,9 +30,9 @@ public class EnemyInstantiate : MonoBehaviour
         {
             Transform enemyHolder = enemyTypes[i].entityParentPath;
             GameObject enemyModel = enemyTypes[i].entityModel;
-            for (int i2 = 0; i2 < enemyHolder.transform.childCount; i2++) // Find folder designated to that enemy type, also (i2) == index 2 because I can't use int "i" again lol
+            for (int j = 0; j < enemyHolder.transform.childCount; j++) // Find folder designated to that enemy type, also (j) == index 2 because I can't use int "i" again lol
             {
-                Transform enemyContainer = enemyHolder.transform.GetChild(i2);
+                Transform enemyContainer = enemyHolder.transform.GetChild(j);
 
                 Transform[] enemyWaypoints = { enemyContainer.GetChild(0), enemyContainer.GetChild(1), enemyContainer.GetChild(2), enemyContainer.GetChild(3) };
                 GameObject instantiatedEnemy = Instantiate(enemyModel);
